@@ -1,6 +1,6 @@
 # Kirana Store Inventory Management
  
-A simple, responsive web app that helps a small kirana store manage its products and stock. Built as the Week 2 project of the Web Development Internship at **Vertexworth Technologies**.
+A simple, responsive web app that helps a small kirana store manage its products and stock.
  
 ## Project Description
  
@@ -69,3 +69,8 @@ To start again with the sample products, run this in the browser console and ref
 ```js
 localStorage.removeItem("kiranaInventory");
 ```
+
+## Links
+
+- Code: https://github.com/aqsabuilds/Kirana-Store-Inventory-Management
+- Live website: https://aqsabuilds.github.io/Kirana-Store-Inventory-Management
