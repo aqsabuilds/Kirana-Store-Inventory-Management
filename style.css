@@ -1,0 +1,483 @@
+/* =========================================
+   Colors (change them here to re-theme)
+   ========================================= */
+:root {
+  --green: #15803d;
+  --green-dark: #166534;
+  --green-light: #dcfce7;
+  --red: #b91c1c;
+  --red-light: #fef2f2;
+  --red-border: #fecaca;
+  --background: #f4f6f5;
+  --white: #ffffff;
+  --text: #1f2937;
+  --text-light: #5f6b7a;
+  --border: #e2e8e4;
+  --shadow: 0 2px 10px rgba(0, 0, 0, 0.06);
+  --radius: 12px;
+}
+
+/* =========================================
+   Basic styles
+   ========================================= */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+/* Keeps elements with the "hidden" attribute hidden */
+[hidden] {
+  display: none !important;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  background: var(--background);
+  color: var(--text);
+  line-height: 1.5;
+}
+
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 16px;
+}
+
+h2 {
+  font-size: 1.2rem;
+}
+
+/* =========================================
+   Navigation bar
+   ========================================= */
+.navbar {
+  background: var(--white);
+  border-bottom: 3px solid var(--green);
+  box-shadow: var(--shadow);
+}
+
+.navbar-content {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  padding-top: 10px;
+  padding-bottom: 10px;
+}
+
+.brand {
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: var(--green-dark);
+}
+
+.nav-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+
+.nav-links a {
+  color: var(--text);
+  text-decoration: none;
+  padding: 10px 12px;
+  border-radius: 8px;
+}
+
+.nav-links a:hover {
+  background: var(--green-light);
+  color: var(--green-dark);
+}
+
+/* =========================================
+   Dashboard
+   ========================================= */
+.page-header {
+  padding: 28px 0 18px;
+}
+
+.page-header h1 {
+  font-size: 1.8rem;
+  line-height: 1.25;
+}
+
+.page-header p {
+  color: var(--text-light);
+}
+
+.summary-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+.summary-card {
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-left: 5px solid var(--green);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 16px 20px;
+}
+
+.summary-card.warning {
+  border-left-color: var(--red);
+}
+
+.summary-label {
+  color: var(--text-light);
+  font-size: 0.9rem;
+}
+
+.summary-value {
+  font-size: 2rem;
+  font-weight: 700;
+  overflow-wrap: anywhere;
+}
+
+.summary-card.warning .summary-value {
+  color: var(--red);
+}
+
+/* =========================================
+   Page layout: form and table
+   ========================================= */
+.content-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 20px;
+  align-items: start;
+}
+
+.panel {
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 20px;
+  min-width: 0; /* stops the panel from becoming wider than the screen */
+}
+
+.panel h2 {
+  margin-bottom: 14px;
+}
+
+.panel-header {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 14px;
+}
+
+.panel-header h2 {
+  margin-bottom: 0;
+}
+
+/* =========================================
+   Forms
+   ========================================= */
+.form-group {
+  margin-bottom: 8px;
+}
+
+label {
+  display: block;
+  font-weight: 600;
+  font-size: 0.9rem;
+  margin-bottom: 4px;
+}
+
+input {
+  width: 100%;
+  min-height: 44px; /* easy to tap on phones */
+  padding: 10px 12px;
+  font-size: 1rem;
+  font-family: inherit;
+  border: 1px solid #cbd5d0;
+  border-radius: 8px;
+  background: var(--white);
+  color: var(--text);
+}
+
+input:focus,
+button:focus-visible,
+a:focus-visible {
+  outline: 3px solid #86efac;
+  outline-offset: 1px;
+}
+
+input.invalid {
+  border-color: var(--red);
+  background: var(--red-light);
+}
+
+.error-message {
+  color: var(--red);
+  font-size: 0.85rem;
+  min-height: 20px; /* reserves space so the form does not jump */
+}
+
+.form-buttons {
+  display: flex;
+  gap: 10px;
+}
+
+.form-buttons .btn {
+  flex: 1;
+}
+
+#search-input {
+  margin-bottom: 14px;
+}
+
+/* =========================================
+   Buttons
+   ========================================= */
+.btn {
+  min-height: 44px;
+  padding: 8px 16px;
+  font-size: 0.95rem;
+  font-weight: 600;
+  font-family: inherit;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.btn-primary {
+  background: var(--green);
+  color: var(--white);
+}
+
+.btn-primary:hover {
+  background: var(--green-dark);
+}
+
+.btn-outline {
+  background: var(--white);
+  color: var(--green-dark);
+  border-color: var(--green);
+}
+
+.btn-outline:hover {
+  background: var(--green-light);
+}
+
+.btn-light {
+  background: var(--background);
+  color: var(--text);
+  border-color: var(--border);
+}
+
+.btn-danger {
+  background: var(--white);
+  color: var(--red);
+  border-color: var(--red-border);
+}
+
+.btn-danger:hover {
+  background: var(--red-light);
+}
+
+/* =========================================
+   Product table
+   ========================================= */
+.product-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.product-table th,
+.product-table td {
+  text-align: left;
+  padding: 10px 8px;
+  border-bottom: 1px solid var(--border);
+}
+
+.product-table th {
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  color: var(--text-light);
+  background: var(--background);
+}
+
+.product-name {
+  font-weight: 600;
+  overflow-wrap: anywhere; /* long names wrap instead of overflowing */
+}
+
+.product-table tr.low-stock {
+  background: var(--red-light);
+}
+
+.badge {
+  display: inline-block;
+  padding: 3px 10px;
+  border-radius: 20px;
+  font-size: 0.8rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.badge-in {
+  background: var(--green-light);
+  color: var(--green-dark);
+}
+
+.badge-low {
+  background: #fee2e2;
+  color: var(--red);
+}
+
+.action-buttons {
+  display: flex;
+  gap: 8px;
+}
+
+.empty-message {
+  text-align: center;
+  color: var(--text-light);
+  padding: 28px 10px;
+}
+
+/* =========================================
+   Toast message and footer
+   ========================================= */
+.toast {
+  position: fixed;
+  left: 50%;
+  bottom: 20px;
+  transform: translateX(-50%);
+  width: max-content;
+  max-width: calc(100% - 32px);
+  background: var(--green-dark);
+  color: var(--white);
+  padding: 12px 20px;
+  border-radius: 8px;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.2);
+  overflow-wrap: anywhere;
+  visibility: hidden;
+}
+
+.toast.show {
+  visibility: visible;
+}
+
+.footer {
+  text-align: center;
+  color: var(--text-light);
+  font-size: 0.85rem;
+  padding: 28px 16px;
+}
+
+/* Hidden on screen, but still read by screen readers */
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+
+/* =========================================
+   Laptop and desktop: form beside table
+   ========================================= */
+@media (min-width: 1000px) {
+  .content-grid {
+    grid-template-columns: 320px minmax(0, 1fr);
+  }
+}
+
+/* =========================================
+   Mobile: each table row becomes a card
+   ========================================= */
+@media (max-width: 640px) {
+  .summary-grid {
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+
+  .summary-card {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .summary-value {
+    font-size: 1.6rem;
+  }
+
+  .page-header h1 {
+    font-size: 1.5rem;
+  }
+
+  .panel {
+    padding: 14px;
+  }
+
+  .product-table,
+  .product-table tbody,
+  .product-table tr,
+  .product-table td {
+    display: block;
+    width: 100%;
+  }
+
+  /* Column headings are replaced by the labels below */
+  .product-table thead {
+    display: none;
+  }
+
+  .product-table tr {
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    margin-bottom: 12px;
+    padding: 8px 12px;
+  }
+
+  .product-table tr.low-stock {
+    border-color: var(--red-border);
+  }
+
+  .product-table td {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    border-bottom: none;
+    padding: 6px 0;
+    text-align: right;
+  }
+
+  /* Shows the column name using the data-label attribute */
+  .product-table td::before {
+    content: attr(data-label);
+    color: var(--text-light);
+    font-size: 0.85rem;
+    font-weight: 400;
+    text-align: left;
+  }
+
+  .product-table td.actions-cell::before {
+    content: none;
+  }
+
+  .action-buttons {
+    width: 100%;
+  }
+
+  .action-buttons .btn {
+    flex: 1;
+  }
+}
